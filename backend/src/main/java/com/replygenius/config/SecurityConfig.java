@@ -2,6 +2,8 @@
 package com.replygenius.config;
 
 import java.util.Arrays;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
@@ -13,12 +15,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
                 Arrays.asList(
+                        frontendUrl,
                         "http://localhost:5173",
                         "chrome-extension://iopkgajheaobghammclnnjmdooncekka"
                 )
@@ -28,10 +34,7 @@ public class SecurityConfig {
                 Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
 
-        configuration.setAllowedHeaders(
-                Arrays.asList("*")
-        );
-
+        configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);
         configuration.setMaxAge(3600L);
 
@@ -58,7 +61,7 @@ public class SecurityConfig {
                 )
                 .oauth2Login(oauth -> oauth
                         .defaultSuccessUrl(
-                                "http://localhost:5173/?gmail=connected", true
+                                frontendUrl + "/?gmail=connected", true
                         )
                 );
 
