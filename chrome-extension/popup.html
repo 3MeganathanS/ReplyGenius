@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReplyGenius</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">R</div>
+        <div>
+            <h2>ReplyGenius</h2>
+            <p>AI Email Assistant</p>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <h3>Generate Smart Replies</h3>
+
+        <label for="tone">Response Tone</label>
+
+        <select id="tone">
+            <option>Professional</option>
+            <option>Formal</option>
+            <option>Friendly</option>
+            <option>Casual</option>
+            <option>Concise</option>
+        </select>
+
+        <label for="instructions">Additional Instructions</label>
+
+        <textarea
+                id="instructions"
+                placeholder="e.g. Mention that I am available on Friday"
+        ></textarea>
+
+        <button id="generateBtn">
+            ✦ Generate Reply
+        </button>
+
+        <div id="status"></div>
+
+        <label for="result">Generated Reply</label>
+
+        <textarea
+                id="result"
+                placeholder="Your AI-generated reply will appear here..."
+        ></textarea>
+
+        <div class="buttons">
+            <button id="copyBtn">Copy</button>
+            <button id="insertBtn">Insert into Gmail</button>
+        </div>
+
+    </div>
+
+    <footer>
+        Powered by ReplyGenius AI
+    </footer>
+
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>
